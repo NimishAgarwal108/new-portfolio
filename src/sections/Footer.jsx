@@ -15,7 +15,7 @@ const Footer = () => {
           </a>
         ))}
       </div>
-        <p>© 2025 Adamya Kumar. All rights reserved.</p>
+        <p>© 2025 Nimish Agarwal. All rights reserved.</p>
     </section>
   );
 };

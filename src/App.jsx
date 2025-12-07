@@ -12,13 +12,16 @@ const App = () => {
   return (
     <div className="container mx-auto max-w-7xl">
       <Navbar />
-      <Hero />
-      <About />
-      <Projects />
-      <Experiences />
-      <Testimonial />
-      <Contact />
-      <Footer/>
+      {/* Main content wrapper with padding-top to prevent navbar overlap */}
+      <main className="pt-16 sm:pt-20">
+        <Hero />
+        <About />
+        <Projects />
+        <Experiences />
+        <Testimonial />
+        <Contact />
+        <Footer />
+      </main>
     </div>
   );
 };

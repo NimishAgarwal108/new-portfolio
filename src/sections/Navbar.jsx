@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion } from "motion/react";
+
 function Navigation() {
   return (
     <ul className="nav-ul">
@@ -31,10 +32,12 @@ function Navigation() {
     </ul>
   );
 }
+
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  
   return (
-    <div className="fixed inset-x-0 z-20 w-full backdrop-blur-lg bg-primary/40">
+    <header className="fixed top-0 inset-x-0 z-50 w-full backdrop-blur-lg bg-primary/40">
       <div className="mx-auto c-space max-w-7xl">
         <div className="flex items-center justify-between py-2 sm:py-0">
           <div className="flex items-center gap-4">
@@ -42,20 +45,22 @@ const Navbar = () => {
               href="/"
               className="text-xl font-bold transition-colors text-neutral-400 hover:text-white"
             >
-                Adamya Kumar
+               Nimish Agarwal
             </a>
-            <div className="flex gap-2">
+            <div className="hidden sm:flex gap-2">
               <a 
-                href="https://github.com/Adamya-Kumar/" 
+                href="https://github.com/NimishAgarwal108" 
                 target="_blank"
+                rel="noopener noreferrer"
                 className="text-sm transition-colors text-neutral-400 hover:text-white"
               >
                 GitHub
               </a>
               <span className="text-neutral-400">|</span>
               <a 
-                href="https://www.linkedin.com/in/adamya-kumar" 
+                href="https://www.linkedin.com/in/nimish-agarwal-a12108252/" 
                 target="_blank"
+                rel="noopener noreferrer"
                 className="text-sm transition-colors text-neutral-400 hover:text-white"
               >
                 LinkedIn
@@ -65,6 +70,7 @@ const Navbar = () => {
           <button
             onClick={() => setIsOpen(!isOpen)}
             className="flex cursor-pointer text-neutral-400 hover:text-white focus:outline-none sm:hidden"
+            aria-label="Toggle menu"
           >
             <img
               src={isOpen ? "assets/close.svg" : "assets/menu.svg"}
@@ -79,18 +85,18 @@ const Navbar = () => {
       </div>
       {isOpen && (
         <motion.div
-          className="block overflow-hidden text-center sm:hidden"
-          initial={{ opacity: 0, x: -10 }}
-          animate={{ opacity: 1, x: 0 }}
-          style={{ maxHeight: "100vh" }}
-          transition={{ duration: 1 }}
+          className="block overflow-hidden text-center sm:hidden bg-primary/95 backdrop-blur-lg"
+          initial={{ opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: "auto" }}
+          exit={{ opacity: 0, height: 0 }}
+          transition={{ duration: 0.3 }}
         >
           <nav className="pb-5">
             <Navigation />
           </nav>
         </motion.div>
       )}
-    </div>
+    </header>
   );
 };
 

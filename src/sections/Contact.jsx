@@ -34,9 +34,9 @@ const Contact = () => {
         "template_17us8im",
         {
           from_name: formData.name,
-          to_name: "Adamya Kumar",
+          to_name: "Nimish Agarwal",
           from_email: formData.email,
-          to_email: "adamyakumar2307@gmail.com",
+          to_email: "agarwalnimish428@gmail.com",
           message: formData.message,
         },
         "pn-Bw_mS1_QQdofuV"
