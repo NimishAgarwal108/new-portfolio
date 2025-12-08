@@ -1,31 +1,79 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 
-function Navigation() {
+function Navigation({ onLinkClick }) {
+  const handleClick = (e, href) => {
+    e.preventDefault();
+    
+    // Close mobile menu if callback provided
+    if (onLinkClick) onLinkClick();
+    
+    // Handle external links
+    if (href.startsWith('http') || href.endsWith('.pdf')) {
+      window.open(href, '_blank');
+      return;
+    }
+    
+    // Handle hash links
+    if (href.startsWith('#')) {
+      const element = document.querySelector(href);
+      if (element) {
+        const headerOffset = 80; // Height of fixed navbar
+        const elementPosition = element.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+        
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth'
+        });
+      }
+    }
+  };
+  
   return (
     <ul className="nav-ul">
       <li className="nav-li">
-        <a className="nav-link" href="#home">
+        <a 
+          className="nav-link" 
+          href="#home"
+          onClick={(e) => handleClick(e, '#home')}
+        >
           Home
         </a>
       </li>
       <li className="nav-li">
-        <a className="nav-link" href="#about">
+        <a 
+          className="nav-link" 
+          href="#about"
+          onClick={(e) => handleClick(e, '#about')}
+        >
           About
         </a>
       </li>
       <li className="nav-li">
-        <a className="nav-link" href="#work">
+        <a 
+          className="nav-link" 
+          href="#work"
+          onClick={(e) => handleClick(e, '#work')}
+        >
           Work
         </a>
       </li>
       <li className="nav-li">
-        <a className="nav-link" href="#contact">
+        <a 
+          className="nav-link" 
+          href="#contact"
+          onClick={(e) => handleClick(e, '#contact')}
+        >
           Contact
         </a>
       </li>
       <li className="nav-li">
-        <a className="nav-link text-aqua hover:text-mint" href="/resume.pdf" target="_blank">
+        <a 
+          className="nav-link text-aqua hover:text-mint" 
+          href="/resume.pdf"
+          onClick={(e) => handleClick(e, '/resume.pdf')}
+        >
           Resume
         </a>
       </li>
@@ -35,6 +83,10 @@ function Navigation() {
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  
+  const handleLinkClick = () => {
+    setIsOpen(false);
+  };
   
   return (
     <header className="fixed top-0 inset-x-0 z-50 w-full backdrop-blur-lg bg-primary/40">
@@ -79,7 +131,7 @@ const Navbar = () => {
             />
           </button>
           <nav className="hidden sm:flex">
-            <Navigation />
+            <Navigation onLinkClick={null} />
           </nav>
         </div>
       </div>
@@ -92,7 +144,7 @@ const Navbar = () => {
           transition={{ duration: 0.3 }}
         >
           <nav className="pb-5">
-            <Navigation />
+            <Navigation onLinkClick={handleLinkClick} />
           </nav>
         </motion.div>
       )}

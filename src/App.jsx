@@ -14,12 +14,24 @@ const App = () => {
       <Navbar />
       {/* Main content wrapper with padding-top to prevent navbar overlap */}
       <main className="pt-16 sm:pt-20">
-        <Hero />
-        <About />
-        <Projects />
-        <Experiences />
-        <Testimonial />
-        <Contact />
+        <section id="home">
+          <Hero />
+        </section>
+        <section id="about">
+          <About />
+        </section>
+        <section id="work">
+          <Projects />
+        </section>
+        <section id="experiences">
+          <Experiences />
+        </section>
+        <section id="testimonials">
+          <Testimonial />
+        </section>
+        <section id="contact">
+          <Contact />
+        </section>
         <Footer />
       </main>
     </div>
